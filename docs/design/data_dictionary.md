@@ -1,14 +1,16 @@
-# Data Dictionary & Logical ERD
+# FitTrack Data Dictionary
 
-Phase II deliverable.Column meanings are derived from the source and from `normalization.md`.
+Phase IV schema reference for the tables and data loaded into `WED_28924_ELIE_FITTRACK_DB`. Source meanings and normalization decisions are documented in [normalization.md](normalization.md).
 
-Legend: **Req** = required (NOT NULL). **Uniq** = unique. **PK** = primary key. **FK** = foreign key.
+**Legend:** Req = NOT NULL; Uniq = unique; PK = primary key; FK = foreign key.
 
----
+> The ERD below is the existing logical model. Update it to match the final Phase IV DDL, including named constraints and delete rules.
 
 ## 1. ERD
 
-![Logical ERD](erd.png)
+![Logical ERD — update for Phase IV](erd.png)
+
+Phase IV load evidence: [validation screenshot](../../screenshots/04-phase4-validation-results.png). It shows source-staging and final row counts in the PDB session.
 
 ---
 
