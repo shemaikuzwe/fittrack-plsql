@@ -137,8 +137,18 @@ Phase IV load evidence: [validation screenshot](../../screenshots/04-phase4-vali
 | `log_id` | Surrogate key | ✓ | ✓ | **PK** |
 | `table_name` | Which table changed | ✓ | | |
 | `action` | INSERT / UPDATE / DELETE | ✓ | | |
-| `changed_by` | Database user that made the change | ✓ | | |
-| `changed_at` | When the change happened | ✓ | | |
+| `result` | ALLOWED or DENIED decision from the Phase VI rule | ✓ | | |
+| `changed_by` | Database user that made the attempt | ✓ | | |
+| `changed_at` | When the attempt happened | ✓ | | |
+| `message` | Why the attempt was allowed or denied | | | |
+
+### 3.10 `HOLIDAYS` — calendar (Phase VI)
+
+| Column | Meaning | Req | Uniq | Key |
+|---|---|---|---|---|
+| `holiday_date` | Public holiday date | ✓ | ✓ | **PK** |
+| `holiday_name` | Holiday description | ✓ | | |
+| `created_at` | When the row was added | ✓ | | |
 
 ---
 
@@ -155,6 +165,7 @@ Phase IV load evidence: [validation screenshot](../../screenshots/04-phase4-vali
 | ATTENDANCE | `checkin_id` | `member_id` → MEMBER, `branch_id` → BRANCH, `trainer_id` → TRAINERS |
 | ALERTS | `alert_id` | `member_id` → MEMBER |
 | AUDIT_LOG | `log_id` | — (polymorphic via `table_name`) |
+| HOLIDAYS | `holiday_date` | — |
 
 No composite primary keys survive normalisation: every table has a single-column key, and `ATTENDANCE` is the associative table that carries the two many-to-many relationships.
 

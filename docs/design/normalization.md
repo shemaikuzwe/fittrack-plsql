@@ -286,7 +286,8 @@ Both files remain in `data/raw/` so the download stays byte-identical (`checksum
 | `TRAINERS` | 50 | `trainer_id` distinct values (attributes seeded) |
 | `ATTENDANCE` | 108,744 | `gym_checkin_workout_logs` |
 | `ALERTS` | 0 | runtime — written by `prc_expiry_alerts` |
-| `AUDIT_LOG` | 0 | runtime — written by `trg_audit_payments` |
+| `HOLIDAYS` | 20 | public-holiday seed, Phase VI |
+| `AUDIT_LOG` | 0 | runtime — written by `trg_guard_*` triggers |
 
 `ATTENDANCE` is also the **associative table** that resolves the many-to-many between `MEMBER` and `TRAINERS` (a member trains with many trainers; a trainer coaches many members) and between `MEMBER` and `BRANCH`.
 
