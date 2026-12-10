@@ -20,7 +20,7 @@ export function DbBadge() {
 
   if (isPending) {
     return (
-      <Badge variant="outline" className="font-mono text-[11px] opacity-60">
+      <Badge variant="outline" className="">
         connecting…
       </Badge>
     )
@@ -31,8 +31,8 @@ export function DbBadge() {
   }
 
   return (
-    <Badge variant="outline" className="font-mono text-[11px]">
-      {data.PDB} · {data.LOGIN_USER}
+    <Badge variant="success" className="font-mono text-[11px]">
+      Database connected
     </Badge>
   )
 }

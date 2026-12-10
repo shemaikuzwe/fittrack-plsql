@@ -42,10 +42,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">FitTrack operations</h1>
-        <p className="text-muted-foreground text-sm">
-          Read live from the project PDB through PL/SQL views and analytic SQL.
-        </p>
+        <h1 className="text-2xl font-semibold tracking-tight">FitTrack Admin</h1>
       </div>
       {content}
     </div>
@@ -95,7 +92,7 @@ function Dashboard({ data }: { data: DashboardPayload }) {
         <Card>
           <CardHeader>
             <CardTitle>Payments by method</CardTitle>
-            <CardDescription>Collected value, last 12 months</CardDescription>
+            <CardDescription>Collected amount, last 12 months</CardDescription>
           </CardHeader>
           <CardContent className="h-72">
             <PaymentMethodsChart

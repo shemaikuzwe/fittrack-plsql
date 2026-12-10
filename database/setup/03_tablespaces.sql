@@ -1,4 +1,5 @@
-
+-- Student: Ikuzwe Shema Elie | Student ID: 28924 | Group: Wednesday
+-- Project: FitTrack Gym Operations | Phase III tablespaces
 SET ECHO ON
 SET SERVEROUTPUT ON
 
@@ -19,7 +20,7 @@ CREATE TEMPORARY TABLESPACE fittrack_temp
   EXTENT MANAGEMENT LOCAL UNIFORM SIZE 1M;
 
 
-ALTER USER elie_admin
+ALTER USER elie_shema
   DEFAULT TABLESPACE fittrack_data
   TEMPORARY TABLESPACE fittrack_temp
   QUOTA UNLIMITED ON fittrack_data

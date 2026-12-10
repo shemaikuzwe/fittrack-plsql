@@ -1,4 +1,5 @@
-
+-- Student: Ikuzwe Shema Elie | Student ID: 28924 | Group: Wednesday
+-- Project: FitTrack Gym Operations | Phase III setup verification
 SET ECHO ON
 SET SERVEROUTPUT ON
 SET PAGESIZE 100

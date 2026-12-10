@@ -31,9 +31,6 @@ export default function PaymentsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Record a payment</h1>
-        <p className="text-muted-foreground text-sm">
-          The app calls fittrack_api.prc_record_payment; it never inserts directly.
-        </p>
       </div>
       {content}
     </div>

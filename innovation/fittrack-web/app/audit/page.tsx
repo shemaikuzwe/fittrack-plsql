@@ -104,7 +104,7 @@ export default function AuditPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Audit log</h1>
         <p className="text-muted-foreground text-sm">
-          Every allowed and denied write the guard triggers saw, read live from AUDIT_LOG.
+          Every allowed and denied write the guard triggers saw.
         </p>
       </div>
 

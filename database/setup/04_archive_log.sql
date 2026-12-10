@@ -1,5 +1,6 @@
+-- Student: Ikuzwe Shema Elie | Student ID: 28924 | Group: Wednesday
+-- Project: FitTrack Gym Operations | Phase III archive log mode
 SET SERVEROUTPUT ON
-
 
 COLUMN log_mode FORMAT A15
 

@@ -2,7 +2,7 @@
 -- Project: FitTrack Gym Operations | Phase VI roles and least-privilege grants
 -- Run as the schema owner (DBA in the PDB) after 06_install_phase6.sql.
 SET ECHO ON
-SET DEFINE OFF
+SET DEFINE ON
 
 CREATE ROLE ft_admin;
 CREATE ROLE ft_employee;
@@ -27,14 +27,15 @@ GRANT ft_employee TO ft_admin;
 GRANT ft_admin TO elie_shema;
 GRANT ft_employee TO elie_shema;
 
-CREATE USER ft_clerk IDENTIFIED BY "Fittrack2026"
+-- Prompts for a throwaway password for the two demo logins.
+CREATE USER ft_clerk IDENTIFIED BY "&demo_password"
   DEFAULT TABLESPACE fittrack_data QUOTA 0 ON fittrack_data;
 GRANT CREATE SESSION TO ft_clerk;
 GRANT ft_employee TO ft_clerk;
 ALTER USER ft_clerk DEFAULT ROLE ft_employee;
 
 -- A login with no object privileges at all, used for the access-control test.
-CREATE USER ft_outsider IDENTIFIED BY "Fittrack2026"
+CREATE USER ft_outsider IDENTIFIED BY "&demo_password"
   DEFAULT TABLESPACE fittrack_data QUOTA 0 ON fittrack_data;
 GRANT CREATE SESSION TO ft_outsider;
 
