@@ -12,9 +12,15 @@ CREATE OR REPLACE FUNCTION fn_dml_decision(
 ) RETURN VARCHAR2 IS
   l_admin_count PLS_INTEGER;
 BEGIN
+  -- Roles are disabled inside a trigger's definer-rights context, so
+  -- SESSION_ROLES and IS_ROLE_ENABLED both report nothing there. Look up the
+  -- login's default roles instead; FT_APP_ADMIN and the schema owner get the
+  -- bypass, employees do not.
   SELECT COUNT(*) INTO l_admin_count
-  FROM session_roles
-  WHERE role = 'FT_ADMIN';
+  FROM dba_role_privs
+  WHERE grantee = SYS_CONTEXT('USERENV', 'SESSION_USER')
+    AND granted_role = 'FT_ADMIN'
+    AND default_role = 'YES';
 
   IF l_admin_count > 0 THEN
     RETURN 'ADMIN';

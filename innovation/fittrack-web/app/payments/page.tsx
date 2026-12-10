@@ -1,90 +1,118 @@
 "use client"
 
-import { useQuery } from "@tanstack/react-query"
-import { Skeleton } from "@/components/ui/skeleton"
+import { useState } from "react"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { DataTable, type DataTableColumn } from "@/components/data-table"
+import { DataTablePagination } from "@/components/data-table-pagination"
 import { ErrorNotice } from "@/components/error-notice"
+import { Badge } from "@/components/ui/badge"
 import { fetchJson } from "@/lib/api-client"
+import { formatCurrency } from "@/lib/format"
 import { keys } from "@/lib/query-keys"
-import type { PaymentFormPayload } from "@/lib/types"
-import { PaymentForm } from "./payment-form"
+import type { PaymentListFilters, PaymentPage, PaymentRow } from "@/lib/types"
+import { PaymentDialog } from "./payment-dialog"
 
-function usePaymentForm() {
+const paymentColumns: DataTableColumn<PaymentRow>[] = [
+  {
+    id: "payment_id",
+    header: "Payment ID",
+    cell: (row) => <span className="font-mono text-xs">#{row.PAYMENT_ID}</span>,
+  },
+  {
+    id: "member",
+    header: "Member",
+    cell: (row) => (
+      <div>
+        <p className="font-medium">{row.MEMBER_NAME}</p>
+        <p className="text-muted-foreground font-mono text-xs">{row.SUBSCRIPTION_ID}</p>
+      </div>
+    ),
+  },
+  {
+    id: "pay_date",
+    header: "Pay date",
+    cell: (row) => <span className="font-mono text-xs whitespace-nowrap">{row.PAY_DATE}</span>,
+  },
+  {
+    id: "amount",
+    header: "Amount",
+    cell: (row) => (
+      <span className="font-medium whitespace-nowrap">{formatCurrency(row.AMOUNT)}</span>
+    ),
+  },
+  {
+    id: "discount",
+    header: "Discount",
+    cell: (row) => <span className="text-muted-foreground text-xs">{row.DISCOUNT_PCT}%</span>,
+  },
+  {
+    id: "method",
+    header: "Method",
+    cell: (row) => <Badge variant="secondary">{row.METHOD}</Badge>,
+  },
+]
+
+function usePayments(filters: PaymentListFilters) {
   return useQuery({
-    queryKey: keys.paymentForm,
-    queryFn: () => fetchJson<PaymentFormPayload>("/api/payments"),
+    queryKey: keys.paymentList(filters),
+    queryFn: () => {
+      const params = new URLSearchParams({
+        page: String(filters.page),
+        limit: String(filters.limit),
+      })
+      return fetchJson<PaymentPage>(`/api/payments?${params.toString()}`)
+    },
+    placeholderData: keepPreviousData,
   })
 }
 
 export default function PaymentsPage() {
-  const { data, isError, error, refetch } = usePaymentForm()
+  const [page, setPage] = useState(1)
+  const [limit, setLimit] = useState(15)
+  const { data, isError, error, refetch } = usePayments({ page, limit })
+
+  function handlePageSizeChange(size: number) {
+    setLimit(size)
+    setPage(1)
+  }
 
   let content: React.ReactNode
   if (!data && isError) {
     content = <ErrorNotice message={error.message} onRetry={() => refetch()} />
-  } else if (!data) {
-    content = <PaymentsSkeleton />
   } else {
-    content = <PaymentPanel data={data} />
+    content = (
+      <DataTable
+        columns={paymentColumns}
+        data={data?.rows ?? []}
+        rowKey={(row) => row.PAYMENT_ID}
+        actions={<PaymentDialog />}
+        loading={!data}
+        emptyState="No payments recorded yet."
+        footer={
+          data ? (
+            <DataTablePagination
+              page={page}
+              pageSize={limit}
+              total={data.total}
+              onPageChange={setPage}
+              onPageSizeChange={handlePageSizeChange}
+            />
+          ) : null
+        }
+      />
+    )
   }
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Record a payment</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Payments</h1>
+        <p className="text-muted-foreground text-sm">
+          Payments recorded against subscriptions, newest first.
+        </p>
       </div>
+
       {content}
-    </div>
-  )
-}
-
-function PaymentPanel({ data }: { data: PaymentFormPayload }) {
-  const locked = data.lock.LOCKED === "Y"
-
-  return (
-    <div className="space-y-6">
-      <div
-        className={
-          locked
-            ? "border-destructive/30 bg-destructive/10 rounded-md border p-3 text-sm"
-            : "rounded-md border border-emerald-600/30 bg-emerald-600/10 p-3 text-sm"
-        }
-      >
-        <span className="font-medium">{data.lock.TODAY}</span> ·{" "}
-        {locked
-          ? "Today is a weekday or public holiday. The Phase VI guard triggers will deny this write and record the attempt."
-          : "Today is a weekend and not a public holiday. The guard triggers allow this write."}
-      </div>
-
-      <PaymentForm subscriptions={data.subscriptions} />
-    </div>
-  )
-}
-
-function PaymentsSkeleton() {
-  return (
-    <div className="space-y-6" aria-busy="true">
-      <Skeleton className="h-11 rounded-md" />
-      <div className="grid max-w-xl gap-5">
-        <div className="grid gap-2">
-          <Skeleton className="h-4 w-24" />
-          <Skeleton className="h-9 rounded-md" />
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="grid gap-2">
-            <Skeleton className="h-4 w-28" />
-            <Skeleton className="h-9 rounded-md" />
-          </div>
-          <div className="grid gap-2">
-            <Skeleton className="h-4 w-20" />
-            <Skeleton className="h-9 rounded-md" />
-          </div>
-        </div>
-        <div className="grid gap-2">
-          <Skeleton className="h-4 w-16" />
-          <Skeleton className="h-9 rounded-md" />
-        </div>
-        <Skeleton className="h-9 w-40 rounded-md" />
-      </div>
     </div>
   )
 }

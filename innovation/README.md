@@ -81,7 +81,7 @@ the database).
 - The audit filters are bound. Typing `x' OR '1'='1` in the user filter is matched
   literally and returns zero rows.
 - `FT_APP` has no DDL rights and cannot read `HOLIDAYS` writes or bypass the
-  weekday rule; the test scripts in `plsql/tests/` still pass unchanged.
+  weekday rule; the test suite in `tests/` still passes unchanged.
 
 ## Screenshots
 

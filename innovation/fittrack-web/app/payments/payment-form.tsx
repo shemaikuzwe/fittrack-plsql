@@ -19,6 +19,7 @@ function useRecordPayment() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: keys.dashboard })
       queryClient.invalidateQueries({ queryKey: keys.audit })
+      queryClient.invalidateQueries({ queryKey: keys.payments })
     },
     onError: () => {
       // denied writes still land in AUDIT_LOG

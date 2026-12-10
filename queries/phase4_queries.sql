@@ -1,5 +1,6 @@
--- Student: [YOUR NAME] | Student ID: [YOUR ID] | Group: [YOUR GROUP]
--- Project: FitTrack Gym Operations | Phase IV test queries
+-- Student: Ikuzwe Shema Elie | Student ID: 28924 | Group: Wednesday
+-- Project: FitTrack Gym Operations | Phase VI audit-log queries
+
 SELECT m.member_id,m.full_name,s.subscription_id,p.amount,p.method
 FROM member m JOIN subscription s ON s.member_id=m.member_id JOIN payment p ON p.subscription_id=s.subscription_id
 WHERE ROWNUM <= 25;

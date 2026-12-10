@@ -54,7 +54,7 @@ const groups: { label: string; items: NavItem[] }[] = [
   {
     label: "Subscriptions",
     items: [
-      { title: "Subscriptins", href: "/subscriptions",icon:Payment02Icon },
+      { title: "Subscriptions", href: "/subscriptions",icon:Payment02Icon },
       {title:"Payments",href:"/payments",icon:Payment01FreeIcons}
     ]
   },

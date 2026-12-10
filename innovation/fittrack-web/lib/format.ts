@@ -13,6 +13,14 @@ export function formatMoney(value: number) {
   }).format(value)
 }
 
+export function formatCurrency(value: number) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2,
+  }).format(value)
+}
+
 export type Series = { key: string; name: string }
 
 export function toMonthlyVisits(rows: BranchMonth[]) {
